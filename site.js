@@ -11,6 +11,14 @@ const go = (id) => {
   else el.scrollIntoView();
   return true;
 };
+// Close the chat card when clicking elsewhere or pressing Escape
+const chat = document.querySelector(".chat");
+document.addEventListener("click", (e) => {
+  if (!chat.contains(e.target)) chat.open = false;
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") chat.open = false;
+});
 // Arrow that appears after one screen and returns to the top of the current page
 const up = document.querySelector(".up");
 const show = () => up.classList.toggle("show", scrollY > innerHeight * 0.8);

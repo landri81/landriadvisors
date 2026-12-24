@@ -122,6 +122,105 @@ nav .mark {
   opacity: 1;
   visibility: visible;
 }
+/* Chat bubble: opens a small card with WhatsApp and LinkedIn */
+.chat {
+  position: fixed;
+  right: max(18px, env(safe-area-inset-right));
+  bottom: max(18px, env(safe-area-inset-bottom));
+  z-index: 40;
+  color: var(--ink);
+}
+.chat summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: flex-end;
+}
+.chat summary::-webkit-details-marker {
+  display: none;
+}
+.chat .say {
+  position: relative;
+  background: #fff;
+  border-radius: 18px 18px 4px 18px;
+  padding: 9px 16px;
+  font-size: 16px;
+  font-weight: 600;
+  box-shadow: 0 2px 12px #07153440;
+}
+.chat[open] .say {
+  display: none;
+}
+.chat .face {
+  position: relative;
+  width: 60px;
+  height: 60px;
+  flex: none;
+  border-radius: 50%;
+  display: grid;
+  place-content: center;
+  background: var(--navy) center/cover;
+  color: #fff;
+  font-size: 21px;
+  font-weight: 600;
+  border: 3px solid #fff;
+  box-shadow: 0 2px 12px #07153466;
+}
+.chat .face::after {
+  content: "";
+  position: absolute;
+  right: -1px;
+  bottom: -1px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--green);
+  border: 3px solid #fff;
+}
+.chat .card {
+  position: absolute;
+  right: 0;
+  bottom: 74px;
+  width: min(290px, calc(100vw - 36px));
+  background: #fff;
+  border-radius: 18px 18px 4px 18px;
+  padding: 20px;
+  box-shadow: 0 6px 30px #07153459;
+}
+.chat .card p {
+  margin: 0 0 14px;
+  font-size: 17px;
+  line-height: 1.4;
+}
+.chat .card a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  border-radius: 4px;
+  font-size: 17px;
+  font-weight: 600;
+  text-decoration: none;
+  background: var(--green);
+  color: #06231a;
+}
+.chat .card a + a {
+  margin-top: 10px;
+  background: none;
+  color: var(--navy);
+  box-shadow: inset 0 0 0 2px var(--navy);
+}
+.up {
+  bottom: calc(max(18px, env(safe-area-inset-bottom)) + 74px);
+  right: calc(max(18px, env(safe-area-inset-right)) + 6px);
+}
+@media (max-width: 760px) {
+  .chat .say {
+    display: none;
+  }
+}
 /* On phones the logo scrolls away and only the row of links stays in place */
 @media (max-width: 760px) {
   .bar-top {
