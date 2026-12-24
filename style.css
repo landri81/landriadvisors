@@ -227,7 +227,7 @@ nav .mark {
   border-radius: 50%;
   display: grid;
   place-content: center;
-  background: var(--navy) center/cover;
+  background: var(--navy) url(aziz.webp) center/cover;
   color: #fff;
   font-size: 21px;
   font-weight: 600;
