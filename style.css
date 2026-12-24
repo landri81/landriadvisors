@@ -260,23 +260,49 @@ nav .mark {
   font-size: 17px;
   line-height: 1.4;
 }
-.chat .card a {
+.chat .live {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  border: 0;
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: 600;
+  background: var(--green);
+  color: #06231a;
+  cursor: pointer;
+}
+.chat .card .note {
+  font-size: 14px;
+  color: var(--soft);
+  margin: 10px 0 0;
+}
+.chat .note a {
+  color: inherit;
+}
+.chat .else {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+}
+.chat .else a {
+  flex: 1;
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 48px;
+  min-height: 44px;
   border-radius: 4px;
-  font-size: 17px;
+  font-size: 16px;
   font-weight: 600;
   text-decoration: none;
-  background: var(--green);
-  color: #06231a;
-}
-.chat .card a + a {
-  margin-top: 10px;
-  background: none;
   color: var(--navy);
-  box-shadow: inset 0 0 0 2px var(--navy);
+  box-shadow: inset 0 0 0 1.5px var(--navy);
+}
+/* While the live chat is open, it takes the place of our bubble and arrow */
+.chatting .chat,
+.chatting .up {
+  display: none;
 }
 .up {
   bottom: calc(max(18px, env(safe-area-inset-bottom)) + 74px);
