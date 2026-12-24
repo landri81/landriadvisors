@@ -92,7 +92,7 @@ nav .name {
   height: 60px;
 }
 nav .mark {
-  background: url(logo.webp) center/contain no-repeat;
+  background: url(logo.webp?v=766a962d) center/contain no-repeat;
   display: block;
   width: 54px;
   aspect-ratio: 3115/3440;
@@ -161,7 +161,7 @@ nav .mark {
   border-radius: 50%;
   display: grid;
   place-content: center;
-  background: var(--navy) url(aziz.webp) center/cover;
+  background: var(--navy) url(aziz.webp?v=32eef4e8) center/cover;
   color: #fff;
   font-size: 21px;
   font-weight: 600;
