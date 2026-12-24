@@ -75,9 +75,8 @@ nav {
 }
 nav a {
   text-decoration: none;
-  min-height: 48px;
-  display: inline-flex;
-  align-items: center;
+  display: block;
+  line-height: 48px;
 }
 @media (hover: hover) {
   nav a:hover {
@@ -86,6 +85,9 @@ nav a {
   }
 }
 nav .name {
+  display: flex;
+  align-items: center;
+  line-height: 1.2;
   font-size: 21px;
   font-weight: 600;
   margin-right: auto;
@@ -98,6 +100,35 @@ nav .mark {
   aspect-ratio: 3115/3440;
   margin-right: 12px;
   flex: none;
+}
+/* Capitals in the brand green. A deeper green is used on light backgrounds so the letter stays readable. */
+:root {
+  --cap: #1b8f55;
+}
+.bar-top,
+.hero,
+#places,
+#contact,
+footer,
+header {
+  --cap: var(--green);
+}
+.w {
+  display: inline-block;
+}
+.two .t {
+  display: block;
+}
+h1:not(:has(.w))::first-letter,
+h2:not(:has(.w))::first-letter,
+h3::first-letter,
+.w::first-letter,
+nav a:not(.name)::first-letter,
+#faq summary::first-letter,
+.post strong::first-letter,
+.two .t::first-letter,
+.foot b::first-letter {
+  color: var(--cap);
 }
 .up {
   position: fixed;

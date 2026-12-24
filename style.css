@@ -142,9 +142,8 @@ nav {
 }
 nav a {
   text-decoration: none;
-  min-height: 48px;
-  display: inline-flex;
-  align-items: center;
+  display: block;
+  line-height: 48px;
 }
 @media (hover: hover) {
   nav a:hover {
@@ -153,6 +152,9 @@ nav a {
   }
 }
 nav .name {
+  display: flex;
+  align-items: center;
+  line-height: 1.2;
   font-size: 21px;
   font-weight: 600;
   margin-right: auto;
@@ -164,6 +166,31 @@ nav .mark {
   aspect-ratio: 3115/3440;
   margin-right: 12px;
   flex: none;
+}
+/* Capitals in the brand green. A deeper green is used on light backgrounds so the letter stays readable. */
+:root {
+  --cap: #1b8f55;
+}
+.bar-top,
+.hero,
+#places,
+#contact,
+footer,
+header {
+  --cap: var(--green);
+}
+.w {
+  display: inline-block;
+}
+h1:not(:has(.w))::first-letter,
+h2:not(:has(.w))::first-letter,
+h3::first-letter,
+.w::first-letter,
+nav a:not(.name)::first-letter,
+#faq summary::first-letter,
+.post strong::first-letter,
+.foot b::first-letter {
+  color: var(--cap);
 }
 .up {
   position: fixed;
@@ -514,7 +541,7 @@ nav .mark {
   box-shadow: none;
   box-sizing: border-box;
 }
-.map li span {
+.map li > span {
   position: absolute;
   white-space: nowrap;
   font-size: 19px;
@@ -538,14 +565,14 @@ nav .mark {
 .map .monaco {
   margin: -3px 0 0 8px;
 }
-.map .nice span,
-.map .riyadh span,
-.map .london span {
+.map .nice > span,
+.map .riyadh > span,
+.map .london > span {
   left: auto;
   right: 18px;
   text-align: right;
 }
-.map .abu-dhabi span {
+.map .abu-dhabi > span {
   left: 0;
   top: 16px;
   transform: translateX(-50%);
@@ -560,7 +587,7 @@ nav .mark {
     margin: -5px;
     box-shadow: 0 0 0 3px #3fc38040;
   }
-  .map li span {
+  .map li > span {
     font-size: 15px;
     left: 11px;
   }
@@ -573,17 +600,17 @@ nav .mark {
   .map .monaco {
     margin: -2px 0 0 6px;
   }
-  .map .nice span,
-  .map .riyadh span,
-  .map .london span {
+  .map .nice > span,
+  .map .riyadh > span,
+  .map .london > span {
     right: 11px;
   }
-  .map .abu-dhabi span {
+  .map .abu-dhabi > span {
     left: 0;
     top: 10px;
     transform: translateX(-62%);
   }
-  .map .algiers span {
+  .map .algiers > span {
     left: 0;
     top: 8px;
     transform: translateX(-64%);
@@ -602,16 +629,16 @@ nav .mark {
   }
 }
 @media (max-width: 380px) {
-  .map li span {
+  .map li > span {
     font-size: 14px;
   }
-  .map .london span {
+  .map .london > span {
     transform: translateY(-85%);
   }
-  .map .new-york span {
+  .map .new-york > span {
     transform: translateY(-22%);
   }
-  .map .abu-dhabi span {
+  .map .abu-dhabi > span {
     transform: translateX(-76%);
   }
 }
@@ -882,6 +909,7 @@ footer {
   flex: none;
 }
 .foot b {
+  display: block;
   color: #fff;
   font-weight: 600;
 }
