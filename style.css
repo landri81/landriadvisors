@@ -240,12 +240,6 @@ nav .mark {
   flex-wrap: wrap;
   gap: 12px;
 }
-.first .places {
-  font-size: 17px;
-  margin: 32px 0 28px;
-  color: #fff;
-  font-weight: 500;
-}
 #tree {
   width: 100%;
   position: relative;
@@ -270,9 +264,6 @@ nav .mark {
     grid-template-columns: minmax(0, 1fr);
     gap: 0;
   }
-  .first .places {
-    margin-bottom: 0;
-  }
   .first > div:first-child {
     padding-top: 24px;
   }
@@ -285,6 +276,159 @@ nav .mark {
 @media (max-width: 479px) {
   .acts .btn {
     flex: 1 1 100%;
+  }
+}
+
+/* Cities and map */
+#places {
+  background: var(--deep);
+  color: #fff;
+  padding-block: clamp(48px, 7vw, 96px) clamp(32px, 5vw, 72px);
+  text-align: center;
+  overflow: hidden;
+}
+#places h2 {
+  font-size: clamp(34px, 5.6vw, 68px);
+  line-height: 1.12;
+}
+#places h2 span {
+  white-space: nowrap;
+}
+.map {
+  position: relative;
+  max-width: 1080px;
+  margin: clamp(20px, 3vw, 40px) auto 0;
+  padding: 0;
+}
+.map img {
+  display: block;
+  width: 100%;
+  height: auto;
+  -webkit-mask-image: linear-gradient(#0000, #000 14% 84%, #0000);
+  mask-image: linear-gradient(#0000, #000 14% 84%, #0000);
+}
+.map ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  position: absolute;
+  inset: 0;
+}
+/* Each city is a zero-size point on the map: the dot sits on it, the label beside it */
+.map li {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+.map li::before {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  margin: -7px;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 0 5px #3fc38040;
+}
+.map li.soon::before {
+  background: var(--deep);
+  border: 2px solid #fff;
+  box-shadow: none;
+  box-sizing: border-box;
+}
+.map li span {
+  position: absolute;
+  white-space: nowrap;
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.2;
+  top: 0;
+  transform: translateY(-50%);
+  left: 18px;
+  text-align: left;
+}
+.map small {
+  display: block;
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--sky);
+}
+/* Nice and Monaco are 15 km apart: their dots are nudged so both can be seen */
+.map .nice {
+  margin: 3px 0 0 -8px;
+}
+.map .monaco {
+  margin: -3px 0 0 8px;
+}
+.map .nice span,
+.map .riyadh span,
+.map .london span {
+  left: auto;
+  right: 18px;
+  text-align: right;
+}
+.map .abu-dhabi span {
+  left: 0;
+  top: 16px;
+  transform: translateX(-50%);
+}
+@media (max-width: 760px) {
+  .map {
+    margin-inline: calc(-1 * clamp(18px, 5vw, 64px));
+  }
+  .map li::before {
+    width: 10px;
+    height: 10px;
+    margin: -5px;
+    box-shadow: 0 0 0 3px #3fc38040;
+  }
+  .map li span {
+    font-size: 15px;
+    left: 11px;
+  }
+  .map small {
+    font-size: 14px;
+  }
+  .map .nice {
+    margin: 2px 0 0 -6px;
+  }
+  .map .monaco {
+    margin: -2px 0 0 6px;
+  }
+  .map .nice span,
+  .map .riyadh span,
+  .map .london span {
+    right: 11px;
+  }
+  .map .abu-dhabi span {
+    left: 0;
+    top: 10px;
+    transform: translateX(-62%);
+  }
+}
+@media (min-width: 761px) {
+  .map::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, var(--deep), #07153400 9% 95%, var(--deep));
+  }
+  .map ul {
+    z-index: 1;
+  }
+}
+@media (max-width: 380px) {
+  .map li span {
+    font-size: 14px;
+  }
+  .map .london span {
+    transform: translateY(-85%);
+  }
+  .map .new-york span {
+    transform: translateY(-22%);
+  }
+  .map .abu-dhabi span {
+    transform: translateX(-76%);
   }
 }
 
