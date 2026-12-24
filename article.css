@@ -210,7 +210,8 @@ nav .mark {
 .chat .card .note {
   font-size: 14px;
   color: var(--soft);
-  margin: 10px 0 0;
+  margin: 12px 0 0;
+  text-align: center;
 }
 .chat .note a {
   color: inherit;
